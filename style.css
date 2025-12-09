@@ -1,0 +1,373 @@
+/* --- 1. Variables Globales & Reset --- */
+:root {
+    --primary-color: #00bcd4; /* Cyan pour les accents */
+    --secondary-color: #ff9800; /* Orange (Peu utilisé, pour les hover si besoin) */
+    --bg-dark: #121212; /* Arrière-plan sombre */
+    --text-light: #f4f4f4; /* Texte clair */
+    --card-bg: #1e1e1e; /* Fond des cartes/sections */
+    --font-stack: 'Roboto', sans-serif; /* Police moderne */
+    --max-width: 1200px;
+}
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap'); */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+.features {
+    max-width: var(--max-width);
+    margin: 2.5rem auto;
+    padding: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+.feature {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.feature h3 {
+    color: var(--primary-color);
+    margin: 0 0 0.35rem 0;
+    font-size: 1.25rem;
+}
+
+.feature p {
+    color: #dcdcdc;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* --- 2. Styles de Typographie et Titres --- */
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.5em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2em;
+    text-align: center;
+    margin-top: 2em;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 0.1em;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+/* --- 3. Header et Navigation --- */
+header {
+    background-color: var(--card-bg);
+    padding: 1em 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    position: sticky; /* Rendre le header fixe au défilement */
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.5em;
+    margin: 0;
+    color: var(--text-light);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 400;
+    transition: color 0.3s ease-in-out;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* --- 4. Boutons Généralistes --- */
+
+
+a.btn, button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+    padding: 0.75em 1.5em;
+    font-weight: 700;
+    border-radius: 5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+a.btn:hover, button:hover {
+    background-color: #008c9e;
+    transform: translateY(-2px);
+}
+
+
+/*Section Projets*/
+
+.projets-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 50%;
+}
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden; /* Pour que l'image respecte la bordure arrondie */
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex; /* Utiliser flex pour organiser l'intérieur de la carte */
+    flex-direction: column;
+}
+.project-card:hover {
+    transform: translateY(-5px); /* Léger soulèvement au survol */
+    box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3); /* Ombre accentuée par la couleur primaire */
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px; /* Hauteur fixe pour que les images soient uniformes */
+    object-fit: cover; /* Assure que l'image couvre l'espace sans déformation */
+    transition: opacity 0.3s ease;
+    border-bottom: 2px solid var(--primary-color); /* Séparation visuelle */
+}
+
+
+.project-info {
+    padding: 20px;
+    flex-grow: 1; /* Permet à la zone de texte d'occuper l'espace restant */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-info h3 {
+    color: var(--primary-color);
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+.project-info p {
+    font-size: 0.95em;
+    color: #b0b0b0;
+    margin-bottom: 1em;
+    flex-grow: 1; /* Pousse le lien vers le bas */
+}
+
+
+.outil {
+    overflow: hidden;
+    width: 100%;
+    display: block;
+}
+
+.outil-solo {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    --marquee-duration: 28s;
+    animation: marquee var(--marquee-duration) linear infinite;
+    will-change: transform;
+    width: max-content;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+
+.logo {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+    display: inline-block;
+    opacity: 0.95;
+}
+
+
+ /*competences*/
+.Compétences .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    align-items: center;
+    justify-items: center;
+    max-width: var(--max-width);
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+}
+
+.Compétences figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    padding: 0.6rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 160px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.Compétences img {
+    width: 100px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    filter: saturate(0.95) brightness(0.98);
+}
+
+.Compétences figure:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+}
+
+.Compétences figcaption {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* --- 5. Section d'Accueil / Héro --- */
+.hero-section {
+    /* Utilisation d'une classe pour cibler précisément la section d'introduction */
+    text-align: center;
+    padding: 100px 5%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.hero-section h2 {
+    /* Le H2 de l'accueil */
+    color: var(--text-light);
+    border-bottom: none;
+    font-size: 2.5em;
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 0.5em auto 2em;
+}
+
+/* --- 6. Sections Projets et Compétences --- */
+.Projets, .Compétences {
+    padding: 50px 5%;
+    text-align: center;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+/* Section Contact et Formulaire */
+.Contact {
+    background-color: var(--card-bg);
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.Contact form {
+    max-width: 600px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.Contact label {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 5px;
+}
+
+.Contact input[type="text"], 
+.Contact input[type="email"], 
+.Contact textarea {
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: var(--text-light);
+    font-family: var(--font-stack);
+    transition: border-color 0.3s ease;
+}
+
+.Contact input:focus, .Contact textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.Contact textarea {
+    resize: vertical; /* Permet uniquement le redimensionnement vertical */
+}
+
+.Contact button[type="submit"] {
+    margin-top: 10px;
+    align-self: flex-start; /* Aligner le bouton à gauche dans le formulaire */
+}
+
+ /* Footer */
+footer {
+    background-color: #0a0a0a;
+    text-align: center;
+    padding: 1.5em 5%;
+    border-top: 1px solid #2a2a2a;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #999;
+}
+
